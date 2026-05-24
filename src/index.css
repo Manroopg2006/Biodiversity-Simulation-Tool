@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Forest light theme */
+    --background: 90 20% 97%;
+    --foreground: 140 25% 12%;
+
+    --card: 90 15% 94%;
+    --card-foreground: 140 25% 12%;
+
+    --popover: 90 15% 97%;
+    --popover-foreground: 140 25% 12%;
+
+    --primary: 138 42% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 90 18% 88%;
+    --secondary-foreground: 140 25% 18%;
+
+    --muted: 90 12% 88%;
+    --muted-foreground: 140 15% 42%;
+
+    --accent: 90 10% 90%;
+    --accent-foreground: 140 25% 18%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 90 15% 82%;
+    --input: 90 15% 82%;
+    --ring: 138 42% 42%;
+
+    /* Charts */
+    --chart-1: 138 42% 42%;
+    --chart-2: 35 70% 60%;
+    --chart-3: 200 55% 45%;
+    --chart-4: 280 40% 55%;
+    --chart-5: 50 80% 55%;
+
+    /* Sidebar */
+    --sidebar: 140 30% 14%;
+    --sidebar-foreground: 90 20% 90%;
+    --sidebar-primary: 138 42% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 140 20% 22%;
+    --sidebar-accent-foreground: 90 20% 90%;
+    --sidebar-border: 140 20% 22%;
+    --sidebar-ring: 138 42% 52%;
+
+    --radius: 0.5rem;
+
+    /* Forest-specific custom vars */
+    --forest-deep: 140 40% 10%;
+    --forest-mid: 138 35% 22%;
+    --forest-canopy: 138 42% 42%;
+    --forest-light: 138 50% 65%;
+    --amber-warning: 35 70% 60%;
+    --grey-dead: 0 0% 48%;
+  }
+
+  .dark {
+    --background: 140 30% 8%;
+    --foreground: 90 20% 92%;
+
+    --card: 140 28% 11%;
+    --card-foreground: 90 20% 92%;
+
+    --popover: 140 28% 11%;
+    --popover-foreground: 90 20% 92%;
+
+    --primary: 138 45% 52%;
+    --primary-foreground: 140 30% 8%;
+
+    --secondary: 140 20% 18%;
+    --secondary-foreground: 90 20% 88%;
+
+    --muted: 140 18% 16%;
+    --muted-foreground: 90 12% 58%;
+
+    --accent: 140 15% 18%;
+    --accent-foreground: 90 20% 88%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 20% 20%;
+    --input: 140 20% 20%;
+    --ring: 138 45% 52%;
+
+    --chart-1: 138 45% 52%;
+    --chart-2: 35 65% 55%;
+    --chart-3: 200 50% 55%;
+    --chart-4: 280 40% 60%;
+    --chart-5: 50 75% 60%;
+
+    --sidebar: 140 35% 6%;
+    --sidebar-foreground: 90 20% 88%;
+    --sidebar-primary: 138 45% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 140 25% 14%;
+    --sidebar-accent-foreground: 90 20% 88%;
+    --sidebar-border: 140 25% 14%;
+    --sidebar-ring: 138 45% 52%;
+  }
+
+  * {
+    @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(138 55% 62%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .forest-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--forest-deep)) 0%,
+      hsl(var(--forest-mid)) 50%,
+      hsl(var(--forest-canopy) / 0.4) 100%
+    );
+  }
+
+  .glass-panel {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .score-high {
+    background: hsl(var(--chart-1));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .score-medium {
+    background: hsl(var(--chart-2));
+    color: hsl(140 25% 12%);
+  }
+
+  .score-low {
+    background: hsl(var(--grey-dead));
+    color: hsl(0 0% 100%);
+  }
+}
